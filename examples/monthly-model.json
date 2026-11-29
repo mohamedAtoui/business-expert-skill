@@ -1,0 +1,15 @@
+{
+  "currency": "GBP",
+  "unit_price": "20",
+  "units_per_month": "100",
+  "variable_cost_per_unit": "5",
+  "fixed_monthly_cost": "1000",
+  "startup_cost": "3000",
+  "provenance": {
+    "unit_price": "Illustrative assumption supplied for this arithmetic example; no market evidence",
+    "units_per_month": "Illustrative assumption supplied for this arithmetic example; no market evidence",
+    "variable_cost_per_unit": "Illustrative assumption supplied for this arithmetic example; no market evidence",
+    "fixed_monthly_cost": "Illustrative assumption supplied for this arithmetic example; no market evidence",
+    "startup_cost": "Illustrative assumption supplied for this arithmetic example; no market evidence"
+  }
+}
