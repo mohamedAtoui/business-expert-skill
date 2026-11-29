@@ -1,42 +1,41 @@
-# BusinessIdeaGen
+# Business Expert
 
-A business expert advisor powered by Claude Code. Open this repo in Claude Code and get deep, personalized business strategy advice — not generic ChatGPT answers.
+A portable skill for researching business options and turning explicit assumptions
+into a practical plan. It guides discovery, research, comparison and financial
+checks; it does not supply a prevalidated business idea.
 
-## How to Use
+## Install
 
-```bash
-cd BusinessIdeaGen
-claude
+Designed for Claude Code. Copy the skill to your personal skills directory:
+
+```sh
+mkdir -p ~/.claude/skills
+cp -R skills/business-expert ~/.claude/skills/
+python3 tools/check_installation.py ~/.claude/skills/business-expert
 ```
 
-That's it. Claude becomes **Nabil**, a senior business consultant who will:
-- Ask you sharp questions about your situation before giving advice
-- Give multiple options with costs, timelines, risks, and advantages
-- Tell you what he'd do if it were his money
-- Use real business frameworks when they add clarity
+Start Claude Code in your project and invoke `/business-expert discover`.
+Continue with `research`, `analyze`, `ideas`, then `plan NAME`.
+[Claude Code's skill documentation](https://code.claude.com/docs/en/skills) describes
+project-local installation. Other agents require their own SKILL.md loading support;
+this repository's checks validate files, not every host's runtime behavior.
 
-## Adding Local Context
+## What to expect
 
-Drop files in the `knowledge/` folder to give the advisor deeper context:
-- Demographic data, census info
-- Lease agreements or rent details
-- Photos of locations or storefronts
-- Competitor research
-- Market reports
-- Zoning or licensing info
+The advisor records sources, distinguishes facts from assumptions and saves work
+under `state/`. Put your own context in `knowledge/`. Web access is needed for
+current research; missing facts stay explicit when it is unavailable.
 
-The more context you provide, the sharper the advice.
+[The worked example](examples/monthly-model.md) shows inputs, arithmetic and limits.
+To verify its operating model without calling a model:
 
-## Prompt Templates
+```sh
+python3 tools/check_financials.py examples/monthly-model.json
+python3 -m unittest discover -s tests -v
+```
 
-Check `prompts/` for ready-to-use question templates:
-- **new-business-idea.md** — "What business should I start here?"
-- **existing-business.md** — "My business has this problem"
-- **market-analysis.md** — "Analyze this market for me"
-- **rent-evaluation.md** — "Is this rent worth it?"
+`skills/` contains the workflow and reference guides, `prompts/` contains optional
+starting prompts, and `tools/` contains installation and calculation checks.
+These checks require Python 3.10+ and no third-party packages.
 
-You don't have to use templates — just talk naturally. They're there if you want a starting point.
-
-## Prerequisites
-
-- [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code) installed
+Licensed under [MIT](LICENSE).
